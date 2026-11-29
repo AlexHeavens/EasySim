@@ -7,7 +7,7 @@ updates:
       interval: weekly
     assignees:
       - AlexHeavens
-  # Dockerfiles in pins/ only record a release tag (for example gitleaks).
+  # Dockerfiles in pins/ only record a release tag (for example actionlint).
   - package-ecosystem: docker
     directories:
       - /pins/*
