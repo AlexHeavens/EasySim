@@ -11,6 +11,7 @@ It is a student project from 2012. It is not a library, a packet-level network s
 - `test/`: JUnit tests, plus the networks and node scripts they use.
 - `build.gradle`, `gradlew`, `gradle/`: the build and its pinned Gradle wrapper.
 - `scripts/`, `pins/`, `.githooks/`: secrets scanning and workflow linting.
+- `docs/use-cases.md`: what this repo must keep doing, each use case with the check that proves it.
 
 ## Setup
 
