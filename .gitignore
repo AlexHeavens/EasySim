@@ -6,3 +6,4 @@ bin/
 .settings/
 .classpath
 *.swp
+__pycache__/
