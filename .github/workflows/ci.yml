@@ -36,6 +36,11 @@ jobs:
       - name: Lint workflows
         run: ./scripts/lint-workflows.sh
 
+      - name: Check the repo conventions
+        run: |
+          python3 -m unittest scripts/test_check_conventions.py
+          python3 scripts/check-conventions.py .
+
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
