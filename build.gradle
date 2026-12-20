@@ -105,6 +105,15 @@ tasks.named('test') {
 	exclude agentPackages
 }
 
+// A failure's message and the test's output go in the CI log, because a rerun replaces the uploaded results.
+tasks.withType(Test).configureEach {
+	testLogging {
+		events 'failed'
+		exceptionFormat 'full'
+		showStandardStreams = false
+	}
+}
+
 tasks.register('agentTest', Test) {
 	testClassesDirs = sourceSets.test.output.classesDirs
 	classpath = sourceSets.test.runtimeClasspath
