@@ -60,9 +60,9 @@ sourceSets {
 
 	examples {
 		java {
-			srcDir 'src'
 			srcDir 'examples/node_scripts'
 		}
+		compileClasspath += main.output + main.compileClasspath
 	}
 
 	test {
@@ -126,5 +126,5 @@ tasks.register('agentTest', Test) {
 }
 
 tasks.named('check') {
-	dependsOn 'agentTest'
+	dependsOn 'agentTest', 'compileExamplesJava'
 }
