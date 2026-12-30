@@ -17,7 +17,7 @@ It is a student project from 2012. It is not a library, a packet-level network s
 ## Contents
 
 - `src/`: the application (simulation engine, user-code loader, visualisation, Swing UI).
-- `examples/`: example networks and node scripts. `examples/simulation_results/` holds results in an older format that the window cannot open.
+- `examples/`: example networks and node scripts. `examples/simulation_results/` holds a run of each node script on the 21-node tree, ready to open under Visualisation.
 - `test/`: JUnit tests, plus the networks and node scripts they use.
 - `build.gradle`, `gradlew`, `gradle/`: the build and its pinned Gradle wrapper.
 - `scripts/`, `pins/`, `.githooks/`: secrets scanning, workflow linting, the sandbox image pin and the script that draws the picture above.
@@ -38,7 +38,7 @@ java -jar build/libs/EasySim.jar   # opens the window; needs a display
 ## Tests
 
 ```
-./gradlew build                    # compiles with warnings as errors, runs the tests; CI runs the same
+./gradlew build                    # compiles with warnings as errors, runs the tests (needs a display); CI runs the same
 scripts/lint-workflows.sh          # actionlint
 ```
 
