@@ -15,4 +15,8 @@ What EasySim must keep doing for its user. A change that drops or breaks one nee
 | A node that spins or cannot be stopped does not hang the run, and the failure names the node. | `ChildModeSimulationTest` (`testSpinningNodeTimesOutAndTheRunFinishes`, `testNodeThatCannotBeKilledFailsTheRunNamingTheNode`), in the `build` job. |
 | The example node scripts build. | `./gradlew build` compiles `examples/node_scripts`, in the `build` job. |
 | I open the example results and see their messages without running anything. | `ExampleResultsTest`, in the `build` job. |
-| I watch the messages and node states in the desktop window. | `ExampleResultsTest` covers the message labels at the first timestep. Node states and playback are untested: a test that steps the clock would close this. |
+| I press Play and watch the run advance, Pause holds it, and Stop returns it to the start. | `PlaybackTest` (`testPlayAdvancesTheRunAndPauseHoldsIt`, `testStopReturnsToTheStart`, `testPlayWorksOnARunOfSixtyTimesteps`), in the `build` job. |
+| When the run has ended, Play starts it again. | `PlaybackTest.testPlayAfterTheRunHasEndedStartsItAgain`, in the `build` job. |
+| I set a negative speed and watch the run backwards. | `PlaybackTest.testNegativeSpeedPlaysTheRunBackwards`, in the `build` job. |
+| While the run plays, I watch each message travel from its sender to its receiver. | `PlaybackTest.testMessagesTravelFromSenderToReceiver`, in the `build` job. |
+| I drag the time slider to any step and see each node's state there: the colour its script set, red if it failed, dark grey if it was killed. | `PlaybackTest` (`testNodesShowTheColoursTheirScriptSets`, `testMovingBackInTimeRestoresEarlierNodeColours`, `testAKilledNodeTurnsDarkGrey`), in the `build` job. |

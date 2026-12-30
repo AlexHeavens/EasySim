@@ -68,11 +68,11 @@ public class ExampleResultsTest {
 		}
 	}
 
-	private String readExample(String example) throws IOException {
+	static String readExample(String example) throws IOException {
 		return Files.readString(Path.of("examples/simulation_results", example + ".simresults.json"));
 	}
 
-	private Display displayOf(VisualisationPanel panel) {
+	static Display displayOf(VisualisationPanel panel) {
 		for (Component child : panel.getComponents())
 			if (child instanceof Display)
 				return (Display) child;
