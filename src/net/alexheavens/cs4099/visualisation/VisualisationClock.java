@@ -99,9 +99,7 @@ public class VisualisationClock {
 						"Called play whilst already playing.");
 			final boolean atStart = millisPerTimestep < 0 && timestep == 0
 					&& tick == 0;
-			final boolean atEnd = millisPerTimestep > 0
-					&& ticksPerTimestep == length;
-			if (atStart || atEnd)
+			if (atStart)
 				return;
 
 			if (state == State.ENDED && millisPerTimestep > 0) {
