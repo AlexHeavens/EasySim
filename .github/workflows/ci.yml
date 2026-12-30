@@ -55,7 +55,8 @@ jobs:
         run: scripts/pull-sandbox-image.sh
 
       - name: Build, lint and test
-        run: ./gradlew build --console=plain
+        # The visualisation tests need a display; xvfb is preinstalled on the runner image.
+        run: xvfb-run --auto-servernum ./gradlew build --console=plain
 
       # CircleCI's test job kept the results; this also fails a build whose tests silently vanished.
       - name: Count tests

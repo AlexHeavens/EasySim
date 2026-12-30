@@ -333,10 +333,7 @@ public class VisualisationPanel extends JPanel {
 					if (selectedItem.isInGroup(visMessages)) {
 						VisualisationMessage message = (VisualisationMessage) selectedItem
 								.get(messageIndex);
-						String labelStr = message.getTag().substring(0,
-								MAX_TAG_LENGTH)
-								+ " " + message.getData();
-						selectedItem.set(label, labelStr);
+						selectedItem.set(label, shortLabel(message));
 					}
 				}
 				selectedItem = item;
@@ -376,6 +373,12 @@ public class VisualisationPanel extends JPanel {
 		this.repaint();
 	}
 
+	private static String shortLabel(VisualisationMessage message) {
+		String tag = message.getTag();
+		String shortTag = tag.substring(0, Math.min(tag.length(), MAX_TAG_LENGTH));
+		return shortTag + " " + message.getData();
+	}
+
 	private void reloadMessageTable() {
 		synchronized (clock) {
 
@@ -386,10 +389,7 @@ public class VisualisationPanel extends JPanel {
 				for (VisualisationMessage message : currentMessage) {
 					int row = messageTable.addRow();
 					messageTable.set(row, messageIndex, message);
-					String labelStr = message.getTag().substring(0,
-							MAX_TAG_LENGTH)
-							+ " " + message.getData();
-					messageTable.set(row, label, labelStr);
+					messageTable.set(row, label, shortLabel(message));
 				}
 			}
 		}

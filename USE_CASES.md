@@ -14,4 +14,5 @@ What EasySim must keep doing for its user. A change that drops or breaks one nee
 | A hostile node script cannot read or write files, reach the network, see the host environment, or exhaust memory or processes. | `ChildSandboxTest`, in the `build` job. |
 | A node that spins or cannot be stopped does not hang the run, and the failure names the node. | `ChildModeSimulationTest` (`testSpinningNodeTimesOutAndTheRunFinishes`, `testNodeThatCannotBeKilledFailsTheRunNamingTheNode`), in the `build` job. |
 | The example node scripts build. | `./gradlew build` compiles `examples/node_scripts`, in the `build` job. |
-| I watch the messages and node states in the desktop window. | Untested. |
+| I open the example results and see their messages without running anything. | `ExampleResultsTest`, in the `build` job. |
+| I watch the messages and node states in the desktop window. | `ExampleResultsTest` covers the message labels at the first timestep. Node states and playback are untested: a test that steps the clock would close this. |
